@@ -4,13 +4,13 @@ const INITIAL_POSTS = [
     author: '@zelyze_studio',
     title: 'Oversize Hoodie Heavy Black',
     category: 'hoodies',
-    price: 7900,
+    price: 89,
     sizes: ['S', 'M', 'L', 'XL'],
-    description: 'Плотный футер 480 г/м², свободный крой, спущенное плечо.',
+    description: 'Heavyweight 480gsm French terry, relaxed boxy fit, dropped shoulders.',
     photos: [
-      { label: 'Вид спереди', bg: 'linear-gradient(135deg, #232526, #414345)' },
-      { label: 'Детали ткани', bg: 'linear-gradient(135deg, #16171a, #2c2e33)' },
-      { label: 'Вид со спины', bg: 'linear-gradient(135deg, #2b2d30, #121316)' }
+      { label: 'Front view', bg: 'linear-gradient(135deg, #232526, #414345)' },
+      { label: 'Fabric details', bg: 'linear-gradient(135deg, #16171a, #2c2e33)' },
+      { label: 'Back view', bg: 'linear-gradient(135deg, #2b2d30, #121316)' }
     ]
   },
   {
@@ -18,13 +18,13 @@ const INITIAL_POSTS = [
     author: '@alex_wear',
     title: 'Technical Shell Jacket',
     category: 'outerwear',
-    price: 12900,
+    price: 145,
     sizes: ['M', 'L', 'XL'],
-    description: 'Влагозащитная мембрана, проклеенные швы, регулируемый капюшон.',
+    description: 'Waterproof membrane, taped seams, adjustable storm hood.',
     photos: [
-      { label: 'Общий вид', bg: 'linear-gradient(135deg, #1b2430, #0f141c)' },
-      { label: 'Молнии и швы', bg: 'linear-gradient(135deg, #223042, #111822)' },
-      { label: 'На модели', bg: 'linear-gradient(135deg, #151c26, #283546)' }
+      { label: 'Full view', bg: 'linear-gradient(135deg, #1b2430, #0f141c)' },
+      { label: 'Zippers & seams', bg: 'linear-gradient(135deg, #223042, #111822)' },
+      { label: 'On model', bg: 'linear-gradient(135deg, #151c26, #283546)' }
     ]
   },
   {
@@ -32,13 +32,13 @@ const INITIAL_POSTS = [
     author: '@mira_drop',
     title: 'Boxy T-Shirt Acid Lime',
     category: 'tshirts',
-    price: 3400,
+    price: 42,
     sizes: ['S', 'M', 'L'],
-    description: 'Хлопок 260 г/м², укороченный широкий силуэт, плотная горловина.',
+    description: '260gsm combed cotton, cropped wide silhouette, ribbed collar.',
     photos: [
-      { label: 'Фронт', bg: 'linear-gradient(135deg, #2b3a12, #181a14)' },
-      { label: 'Принт', bg: 'linear-gradient(135deg, #3a4f18, #1c2115)' },
-      { label: 'Посадка', bg: 'linear-gradient(135deg, #1e2610, #11140c)' }
+      { label: 'Front', bg: 'linear-gradient(135deg, #2b3a12, #181a14)' },
+      { label: 'Print', bg: 'linear-gradient(135deg, #3a4f18, #1c2115)' },
+      { label: 'Fit', bg: 'linear-gradient(135deg, #1e2610, #11140c)' }
     ]
   }
 ];
@@ -66,7 +66,7 @@ const uploadLabel = document.getElementById('uploadLabel');
 const aiCreateForm = document.getElementById('aiCreateForm');
 
 function formatPrice(value) {
-  return `${value.toLocaleString('ru-RU')} ₽`;
+  return `$${value.toLocaleString('en-US')}`;
 }
 
 function saveCart() {
@@ -100,7 +100,7 @@ function updateCartUI() {
   cartTotal.textContent = formatPrice(totalSum);
 
   if (cart.length === 0) {
-    cartItems.innerHTML = '<p style="color: var(--muted);">Корзина пуста.</p>';
+    cartItems.innerHTML = '<p style="color: var(--muted);">Your cart is empty.</p>';
     return;
   }
 
@@ -110,7 +110,7 @@ function updateCartUI() {
       <div class="cart-item">
         <div>
           <div style="font-weight: 600;">${item.title}</div>
-          <div class="cart-item__meta">Размер: ${item.size} • ${formatPrice(item.price)}</div>
+          <div class="cart-item__meta">Size: ${item.size} • ${formatPrice(item.price)}</div>
         </div>
         <div class="cart-item__controls">
           <button class="qty-btn" onclick="changeQty(${index}, -1)">−</button>
@@ -125,7 +125,7 @@ function updateCartUI() {
 
 function renderFeed() {
   if (visiblePosts.length === 0) {
-    feedContainer.innerHTML = '<p style="color: var(--muted); text-align: center; padding: 40px 0;">По вашему условию ничего не найдено.</p>';
+    feedContainer.innerHTML = '<p style="color: var(--muted); text-align: center; padding: 40px 0;">No items match your criteria.</p>';
     return;
   }
 
@@ -160,13 +160,13 @@ function renderFeed() {
     article.innerHTML = `
       <div class="carousel">
         <div class="carousel__track">${slidesHtml}</div>
-        <button class="carousel__nav carousel__nav--prev" aria-label="Назад">‹</button>
-        <button class="carousel__nav carousel__nav--next" aria-label="Вперёд">›</button>
+        <button class="carousel__nav carousel__nav--prev" aria-label="Previous">‹</button>
+        <button class="carousel__nav carousel__nav--next" aria-label="Next">›</button>
         <div class="carousel__dots">${dotsHtml}</div>
       </div>
       <div class="post__bar">
         <span class="post__author">${post.author}</span>
-        <button class="post__toggle">Карточка товара ↓</button>
+        <button class="post__toggle">Product card ↓</button>
       </div>
       <div class="post__card">
         <div class="post__title-row">
@@ -179,7 +179,7 @@ function renderFeed() {
             .map((s, idx) => `<button class="size-pill ${idx === 0 ? 'active' : ''}" data-size="${s}">${s}</button>`)
             .join('')}
         </div>
-        <button class="btn btn--primary btn--full add-to-cart-btn">В корзину</button>
+        <button class="btn btn--primary btn--full add-to-cart-btn">Add to cart</button>
       </div>
     `;
 
@@ -196,7 +196,7 @@ function renderFeed() {
     article.querySelector('.carousel__nav--prev').addEventListener('click', () => goToSlide(currentSlide - 1));
     article.querySelector('.carousel__nav--next').addEventListener('click', () => goToSlide(currentSlide + 1));
 
-    // Свайп на телефоне
+    // Touch swipe support
     let startX = 0;
     carousel.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
     carousel.addEventListener('touchend', (e) => {
@@ -204,12 +204,12 @@ function renderFeed() {
       if (Math.abs(diff) > 40) goToSlide(diff > 0 ? currentSlide + 1 : currentSlide - 1);
     });
 
-    // Скрытая карточка товара под фото
+    // Hidden product card under photo
     const toggleBtn = article.querySelector('.post__toggle');
     const card = article.querySelector('.post__card');
     toggleBtn.addEventListener('click', () => {
       const isOpen = card.classList.toggle('open');
-      toggleBtn.textContent = isOpen ? 'Скрыть ↑' : 'Карточка товара ↓';
+      toggleBtn.textContent = isOpen ? 'Hide ↑' : 'Product card ↓';
     });
 
     article.querySelectorAll('.size-pill').forEach((btn) => {
@@ -229,7 +229,7 @@ function renderFeed() {
   });
 }
 
-// AI: перегруппировка и сортировка ленты
+// AI: regroup and sort feed
 function appendAiMessage(text, role) {
   const msg = document.createElement('div');
   msg.className = `ai-msg ai-msg--${role}`;
@@ -248,36 +248,36 @@ async function applyAiFeedCommand(prompt) {
     if (!res.ok) throw new Error('API unavailable');
     const data = await res.json();
     visiblePosts = data.posts;
-    feedStatus.textContent = `Лента • ${data.status || prompt}`;
+    feedStatus.textContent = `Feed • ${data.status || prompt}`;
     renderFeed();
-    return data.reply || 'Лента перегруппирована.';
+    return data.reply || 'Feed updated.';
   } catch {
     const q = prompt.toLowerCase();
-    if (q.includes('сброс') || q.includes('все')) {
+    if (q.includes('reset') || q.includes('all')) {
       visiblePosts = [...allPosts];
-      feedStatus.textContent = 'Лента • Все вещи';
+      feedStatus.textContent = 'Feed • All items';
       renderFeed();
-      return 'Показал всю ленту заново.';
+      return 'Reset to full feed.';
     }
 
     let result = [...allPosts];
-    if (q.includes('худи')) result = result.filter((p) => p.category === 'hoodies' || p.title.toLowerCase().includes('hoodie'));
-    if (q.includes('куртк') || q.includes('верхн')) result = result.filter((p) => p.category === 'outerwear');
-    if (q.includes('футболк')) result = result.filter((p) => p.category === 'tshirts');
+    if (q.includes('hoodie')) result = result.filter((p) => p.category === 'hoodies' || p.title.toLowerCase().includes('hoodie'));
+    if (q.includes('jacket') || q.includes('outerwear')) result = result.filter((p) => p.category === 'outerwear');
+    if (q.includes('t-shirt') || q.includes('tee') || q.includes('shirt')) result = result.filter((p) => p.category === 'tshirts');
 
-    const priceMatch = q.match(/до\s*(\d+)/);
+    const priceMatch = q.match(/(?:under|below|<)\s*\$?(\d+)/);
     if (priceMatch) {
       const maxPrice = parseInt(priceMatch[1], 10);
       result = result.filter((p) => p.price <= maxPrice);
     }
 
-    if (q.includes('дешев')) result.sort((a, b) => a.price - b.price);
-    if (q.includes('дорог')) result.sort((a, b) => b.price - a.price);
+    if (q.includes('cheap') || q.includes('low')) result.sort((a, b) => a.price - b.price);
+    if (q.includes('expensive') || q.includes('high')) result.sort((a, b) => b.price - a.price);
 
     visiblePosts = result;
-    feedStatus.textContent = `Лента • ${prompt}`;
+    feedStatus.textContent = `Feed • ${prompt}`;
     renderFeed();
-    return `Готово! Перегруппировал ленту (найдено: ${result.length}).`;
+    return `Done! Regrouped the feed (${result.length} items found).`;
   }
 }
 
@@ -291,7 +291,7 @@ aiForm.addEventListener('submit', async (e) => {
   appendAiMessage(reply, 'bot');
 });
 
-// AI: добавление товара по 3 фото
+// AI: post new item via 3 photos
 photoUpload.addEventListener('change', (e) => {
   const files = Array.from(e.target.files).slice(0, 3);
   uploadedImages = [];
@@ -308,13 +308,13 @@ photoUpload.addEventListener('change', (e) => {
     reader.readAsDataURL(file);
   });
 
-  uploadLabel.textContent = files.length ? `Выбрано фото: ${files.length}/3` : 'Выбрать 3 фото';
+  uploadLabel.textContent = files.length ? `Selected photos: ${files.length}/3` : 'Select 3 photos';
 });
 
 aiCreateForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   if (uploadedImages.length === 0) {
-    alert('Загрузите хотя бы 1 фото (рекомендуется 3).');
+    alert('Please upload at least 1 photo (3 recommended).');
     return;
   }
 
@@ -322,27 +322,27 @@ aiCreateForm.addEventListener('submit', async (e) => {
   const newPost = {
     id: `post-${Date.now()}`,
     author: author.startsWith('@') ? author : `@${author}`,
-    title: 'AI Распознанная вещь',
+    title: 'AI Recognized Item',
     category: 'hoodies',
-    price: 6500,
+    price: 75,
     sizes: ['S', 'M', 'L'],
-    description: 'Карточка создана AI-агентом по загруженным фотографиям.',
+    description: 'Product card generated by AI Agent from uploaded photos.',
     photos: uploadedImages
   };
 
   allPosts.unshift(newPost);
   visiblePosts = [...allPosts];
-  feedStatus.textContent = 'Лента • Все вещи';
+  feedStatus.textContent = 'Feed • All items';
   renderFeed();
 
   aiCreateForm.reset();
   uploadPreviews.innerHTML = '';
   uploadedImages = [];
-  uploadLabel.textContent = 'Выбрать 3 фото';
+  uploadLabel.textContent = 'Select 3 photos';
   aiDrawer.classList.remove('open');
 });
 
-// Табы AI-панели
+// AI panel tabs
 document.querySelectorAll('.ai-tab').forEach((tab) => {
   tab.addEventListener('click', () => {
     document.querySelectorAll('.ai-tab').forEach((t) => t.classList.remove('active'));
@@ -361,7 +361,7 @@ document.getElementById('closeAiBackdrop').addEventListener('click', () => aiDra
 
 document.getElementById('checkoutBtn').addEventListener('click', () => {
   if (cart.length === 0) return;
-  alert('Спасибо за заказ!');
+  alert('Thank you for your order!');
   cart = [];
   saveCart();
   cartDrawer.classList.remove('open');
