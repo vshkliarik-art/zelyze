@@ -159,6 +159,7 @@ function renderFeed() {
 
     article.innerHTML = `
       <div class="carousel">
+        <div class="carousel__price">${formatPrice(post.price)}</div>
         <div class="carousel__track">${slidesHtml}</div>
         <button class="carousel__nav carousel__nav--prev" aria-label="Previous">‹</button>
         <button class="carousel__nav carousel__nav--next" aria-label="Next">›</button>
@@ -225,9 +226,25 @@ function renderFeed() {
     // Hidden product card under photo
     const toggleBtn = article.querySelector('.post__toggle');
     const card = article.querySelector('.post__card');
-    toggleBtn.addEventListener('click', () => {
+    function toggleProductCard() {
       const isOpen = card.classList.toggle('open');
       toggleBtn.textContent = isOpen ? 'Hide ↑' : 'Product card ↓';
+    }
+    toggleBtn.addEventListener('click', toggleProductCard);
+
+    // Tap on photo to open/close product card; double-tap to like
+    let lastTap = 0;
+    carousel.addEventListener('click', (e) => {
+      if (e.target.closest('.carousel__nav')) return;
+      const now = Date.now();
+      if (now - lastTap < 280) {
+        if (!likeBtn.classList.contains('active')) likeBtn.click();
+      } else {
+        setTimeout(() => {
+          if (Date.now() - lastTap >= 280) toggleProductCard();
+        }, 285);
+      }
+      lastTap = now;
     });
 
     // Like / Dislike stubs
@@ -421,10 +438,25 @@ document.querySelectorAll('.ai-tab').forEach((tab) => {
   });
 });
 
+function openAiTab(tabName) {
+  document.querySelectorAll('.ai-tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === tabName));
+  document.getElementById('tabSearch').classList.toggle('active', tabName === 'search');
+  document.getElementById('tabCreate').classList.toggle('active', tabName === 'create');
+  aiDrawer.classList.add('open');
+}
+
 document.getElementById('openCartBtn').addEventListener('click', () => cartDrawer.classList.add('open'));
 document.getElementById('closeCartBtn').addEventListener('click', () => cartDrawer.classList.remove('open'));
 document.getElementById('closeCartBackdrop').addEventListener('click', () => cartDrawer.classList.remove('open'));
-document.getElementById('openAiBtn').addEventListener('click', () => aiDrawer.classList.add('open'));
+document.getElementById('headerAiBtn').addEventListener('click', () => openAiTab('search'));
+document.getElementById('navAiBtn').addEventListener('click', () => openAiTab('search'));
+document.getElementById('navPostBtn').addEventListener('click', () => openAiTab('create'));
+document.getElementById('navFeedBtn').addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+document.getElementById('profileBtn').addEventListener('click', () => {
+  alert('Account (@zelyze_user) — coming soon with backend!');
+});
 document.getElementById('closeAiBtn').addEventListener('click', () => aiDrawer.classList.remove('open'));
 document.getElementById('closeAiBackdrop').addEventListener('click', () => aiDrawer.classList.remove('open'));
 

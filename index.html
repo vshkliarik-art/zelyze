@@ -16,10 +16,15 @@
         <img src="assets/logo.jpg" alt="ZELYZE" class="logo__img" />
       </a>
       <div class="header__status" id="feedStatus">Feed • All items</div>
-      <button class="cart-btn" id="openCartBtn" aria-label="Open cart">
-        <span>Cart</span>
-        <span class="cart-badge" id="cartCount">0</span>
-      </button>
+      <div class="header__actions">
+        <button class="header-ai-btn" id="headerAiBtn" aria-label="AI Agent">✦ AI</button>
+        <button class="icon-btn" id="profileBtn" aria-label="Account" title="Account">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -27,11 +32,25 @@
     <div class="feed" id="feedContainer"></div>
   </main>
 
-  <!-- Floating AI Agent Icon -->
-  <button class="ai-fab" id="openAiBtn" aria-label="Open AI Agent" title="AI Agent">
-    <span class="ai-fab__icon">✦</span>
-    <span class="ai-fab__label">AI</span>
-  </button>
+  <!-- Bottom Navigation Bar -->
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button class="bottom-nav__item active" id="navFeedBtn">
+      <span>🏠</span>
+      <small>Feed</small>
+    </button>
+    <button class="bottom-nav__item" id="navAiBtn">
+      <span>✦</span>
+      <small>AI</small>
+    </button>
+    <button class="bottom-nav__item" id="navPostBtn">
+      <span>＋</span>
+      <small>Post</small>
+    </button>
+    <button class="bottom-nav__item" id="openCartBtn">
+      <span>🛍️ <em class="nav-badge" id="cartCount">0</em></span>
+      <small>Cart</small>
+    </button>
+  </nav>
 
   <!-- AI Agent Drawer -->
   <aside class="drawer" id="aiDrawer" aria-hidden="true">
