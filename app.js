@@ -168,6 +168,24 @@ function renderFeed() {
         <span class="post__author">${post.author}</span>
         <button class="post__toggle">Product card ↓</button>
       </div>
+      <div class="post__actions">
+        <button class="action-btn like-btn" aria-label="Like">👍 <span class="like-count">${post.likes || 12}</span></button>
+        <button class="action-btn dislike-btn" aria-label="Dislike">👎 <span class="dislike-count">${post.dislikes || 0}</span></button>
+        <button class="action-btn comment-btn" aria-label="Comments">💬 <span class="comment-count">${(post.comments || []).length || 1}</span></button>
+        <button class="action-btn similar-btn" aria-label="Find similar">✦ Find similar</button>
+        <button class="action-btn share-btn" aria-label="Share">↗ Share</button>
+      </div>
+      <div class="post__comments">
+        <div class="comment-list">
+          ${(post.comments || [{ user: '@guest', text: 'Clean fit!' }])
+            .map((c) => `<div class="comment-item"><strong>${c.user}</strong>${c.text}</div>`)
+            .join('')}
+        </div>
+        <form class="comment-form">
+          <input type="text" placeholder="Write a comment..." required />
+          <button type="submit">Send</button>
+        </form>
+      </div>
       <div class="post__card">
         <div class="post__title-row">
           <span class="post__title">${post.title}</span>
@@ -210,6 +228,57 @@ function renderFeed() {
     toggleBtn.addEventListener('click', () => {
       const isOpen = card.classList.toggle('open');
       toggleBtn.textContent = isOpen ? 'Hide ↑' : 'Product card ↓';
+    });
+
+    // Like / Dislike stubs
+    const likeBtn = article.querySelector('.like-btn');
+    const dislikeBtn = article.querySelector('.dislike-btn');
+    likeBtn.addEventListener('click', () => {
+      const countEl = likeBtn.querySelector('.like-count');
+      const active = likeBtn.classList.toggle('active');
+      countEl.textContent = parseInt(countEl.textContent, 10) + (active ? 1 : -1);
+    });
+    dislikeBtn.addEventListener('click', () => {
+      const countEl = dislikeBtn.querySelector('.dislike-count');
+      const active = dislikeBtn.classList.toggle('active');
+      countEl.textContent = parseInt(countEl.textContent, 10) + (active ? 1 : -1);
+    });
+
+    // Comments toggle (independent of product card)
+    const commentBtn = article.querySelector('.comment-btn');
+    const commentsBox = article.querySelector('.post__comments');
+    commentBtn.addEventListener('click', () => {
+      commentsBox.classList.toggle('open');
+    });
+
+    const commentForm = article.querySelector('.comment-form');
+    const commentList = article.querySelector('.comment-list');
+    const commentCount = article.querySelector('.comment-count');
+    commentForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = commentForm.querySelector('input');
+      const text = input.value.trim();
+      if (!text) return;
+      const item = document.createElement('div');
+      item.className = 'comment-item';
+      item.innerHTML = `<strong>@you</strong>${text}`;
+      commentList.appendChild(item);
+      commentCount.textContent = parseInt(commentCount.textContent, 10) + 1;
+      input.value = '';
+    });
+
+    // Find similar: triggers AI feed regrouping directly without opening drawer
+    article.querySelector('.similar-btn').addEventListener('click', () => {
+      applyAiFeedCommand(post.category === 'hoodies' ? 'hoodie' : post.category === 'outerwear' ? 'jacket' : 't-shirt');
+    });
+
+    // Share stub
+    const shareBtn = article.querySelector('.share-btn');
+    shareBtn.addEventListener('click', () => {
+      const url = `${window.location.origin}/#${post.id}`;
+      if (navigator.clipboard) navigator.clipboard.writeText(url);
+      shareBtn.textContent = '✓ Copied';
+      setTimeout(() => { shareBtn.textContent = '↗ Share'; }, 1500);
     });
 
     article.querySelectorAll('.size-pill').forEach((btn) => {
