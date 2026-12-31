@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZELYZE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header__inner">
+      <a href="#" class="logo">
+        <img src="assets/logo.jpg" alt="ZELYZE" class="logo__img" />
+      </a>
+      <div class="header__status" id="feedStatus">Лента • Все вещи</div>
+      <button class="cart-btn" id="openCartBtn" aria-label="Открыть корзину">
+        <span>Корзина</span>
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="feed-wrapper">
+    <div class="feed" id="feedContainer"></div>
+  </main>
+
+  <!-- Плавающая иконка AI-агента -->
+  <button class="ai-fab" id="openAiBtn" aria-label="Открыть AI-агента" title="AI-агент">
+    <span class="ai-fab__icon">✦</span>
+    <span class="ai-fab__label">AI</span>
+  </button>
+
+  <!-- Панель AI-агента -->
+  <aside class="drawer" id="aiDrawer" aria-hidden="true">
+    <div class="drawer__backdrop" id="closeAiBackdrop"></div>
+    <div class="drawer__panel">
+      <div class="drawer__header">
+        <h3>✦ AI-агент ZELYZE</h3>
+        <button class="modal__close" id="closeAiBtn" aria-label="Закрыть">×</button>
+      </div>
+
+      <div class="ai-tabs">
+        <button class="ai-tab active" data-tab="search">Поиск и лента</button>
+        <button class="ai-tab" data-tab="create">+ Разместить (3 фото)</button>
+      </div>
+
+      <!-- Вкладка 1: Поиск и перегруппировка ленты -->
+      <div class="ai-panel active" id="tabSearch">
+        <div class="ai-chat" id="aiChatMessages">
+          <div class="ai-msg ai-msg--bot">
+            Продиктуйте условия — я перегруппирую ленту. Например: «покажи только худи», «сначала дешёвые», «до 8000 ₽» или «сбросить».
+          </div>
+        </div>
+        <form class="ai-form" id="aiForm">
+          <input type="text" id="aiInput" placeholder="Условие для ленты..." required />
+          <button type="submit" class="btn btn--primary">Применить</button>
+        </form>
+      </div>
+
+      <!-- Вкладка 2: Размещение товара по 3 фото -->
+      <div class="ai-panel" id="tabCreate">
+        <form class="ai-create-form" id="aiCreateForm">
+          <p class="ai-create-hint">
+            Загрузите до 3 фото вещи — AI распознает её, создаст скрытую карточку товара и опубликует пост в ленту.
+          </p>
+          <label class="upload-zone" for="photoUpload">
+            <input type="file" id="photoUpload" accept="image/*" multiple hidden />
+            <span id="uploadLabel">Выбрать 3 фото</span>
+          </label>
+          <div class="upload-previews" id="uploadPreviews"></div>
+          <input type="text" id="authorInput" placeholder="Ваш никнейм (например @alex)" required />
+          <button type="submit" class="btn btn--primary btn--full" id="publishBtn">
+            ✦ Распознать и опубликовать
+          </button>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Корзина -->
+  <aside class="drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer__backdrop" id="closeCartBackdrop"></div>
+    <div class="drawer__panel">
+      <div class="drawer__header">
+        <h3>Корзина</h3>
+        <button class="modal__close" id="closeCartBtn" aria-label="Закрыть">×</button>
+      </div>
+      <div class="drawer__items" id="cartItems"></div>
+      <div class="drawer__footer">
+        <div class="drawer__total">
+          <span>Итого:</span>
+          <strong id="cartTotal">0 ₽</strong>
+        </div>
+        <button class="btn btn--primary btn--full" id="checkoutBtn">Оформить заказ</button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
