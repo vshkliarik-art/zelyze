@@ -173,7 +173,7 @@ function renderFeed() {
         <button class="action-btn dislike-btn" aria-label="Dislike">👎 <span class="dislike-count">${post.dislikes || 0}</span></button>
         <button class="action-btn comment-btn" aria-label="Comments">💬 <span class="comment-count">${(post.comments || []).length || 1}</span></button>
         <button class="action-btn similar-btn" aria-label="Find similar">✦ Find similar</button>
-        <button class="action-btn share-btn" aria-label="Share">↗ Share</button>
+        <button class="action-btn share-btn" aria-label="Share" title="Share">↗</button>
       </div>
       <div class="post__comments">
         <div class="comment-list">
@@ -277,8 +277,8 @@ function renderFeed() {
     shareBtn.addEventListener('click', () => {
       const url = `${window.location.origin}/#${post.id}`;
       if (navigator.clipboard) navigator.clipboard.writeText(url);
-      shareBtn.textContent = '✓ Copied';
-      setTimeout(() => { shareBtn.textContent = '↗ Share'; }, 1500);
+      shareBtn.textContent = '✓';
+      setTimeout(() => { shareBtn.textContent = '↗'; }, 1500);
     });
 
     article.querySelectorAll('.size-pill').forEach((btn) => {

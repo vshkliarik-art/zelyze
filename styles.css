@@ -242,7 +242,7 @@ body {
   gap: 6px;
   padding: 8px 16px 12px;
   border-top: 1px solid var(--border);
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 
 .action-btn {
