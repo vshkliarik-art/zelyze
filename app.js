@@ -164,16 +164,16 @@ function renderFeed() {
         <button class="carousel__nav carousel__nav--next" aria-label="Next">›</button>
         <div class="carousel__dots">${dotsHtml}</div>
       </div>
-      <div class="post__bar">
-        <span class="post__author">${post.author}</span>
-        <button class="post__toggle">Product card ↓</button>
-      </div>
       <div class="post__actions">
         <button class="action-btn like-btn" aria-label="Like">👍 <span class="like-count">${post.likes || 12}</span></button>
         <button class="action-btn dislike-btn" aria-label="Dislike">👎 <span class="dislike-count">${post.dislikes || 0}</span></button>
         <button class="action-btn comment-btn" aria-label="Comments">💬 <span class="comment-count">${(post.comments || []).length || 1}</span></button>
         <button class="action-btn similar-btn" aria-label="Find similar">✦ Find similar</button>
         <button class="action-btn share-btn" aria-label="Share" title="Share">↗</button>
+      </div>
+      <div class="post__bar">
+        <span class="post__author">${post.author}</span>
+        <button class="post__toggle">Product card ↓</button>
       </div>
       <div class="post__comments">
         <div class="comment-list">
