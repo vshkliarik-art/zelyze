@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Online Payment — ZELYZE</title>
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <title>Online Payment &amp; Escrow Protection — ZELYZE</title>
+  <link rel="stylesheet" href="styles.css?v=5" />
   <script>
     if (localStorage.getItem('zelyze_theme') === 'light') document.documentElement.setAttribute('data-theme', 'light');
   </script>
@@ -12,20 +12,33 @@
 <body>
   <header class="header">
     <div class="header__inner">
-      <a href="index.html" class="logo"><img src="assets/logo.jpg" alt="ZELYZE" class="logo__img" /></a>
+      <a href="index.html" class="logo"><img src="./assets/logo.jpg" alt="ZELYZE" class="logo__img" /></a>
       <div class="header__status">Online Payment</div>
       <a href="index.html" class="header-ai-btn" style="text-decoration: none;">← Feed</a>
     </div>
   </header>
   <main class="page-wrapper">
     <div class="page-card">
-      <h1>Online Payment</h1>
-      <p>ZELYZE supports secure online payments directly through the website.</p>
-      <h2>Accepted Methods</h2>
-      <p>Major credit and debit cards (Visa, Mastercard, American Express), Apple Pay, and Google Pay will be supported at checkout.</p>
-      <h2>Security</h2>
-      <p>All transactions are encrypted via HTTPS/TLS and processed through certified payment providers. ZELYZE does not store your full card details.</p>
+      <h1>Online Payment &amp; Escrow Protection</h1>
+
+      <h2>1. Secure Escrow Mechanism</h2>
+      <p>To protect both buyers and sellers in cross-border transactions, Zelyze utilizes an Escrow-style payment hold flow powered by regulated third-party payment processors (such as <strong>Stripe Connect</strong>).</p>
+      <ul>
+        <li><strong>Step 1 (Payment Hold):</strong> When a buyer approves a match and checks out, the funds are securely authorized and held—not sent directly to the seller.</li>
+        <li><strong>Step 2 (Shipment &amp; Verification):</strong> The seller ships the item using a valid tracking number within the agreed timeframe.</li>
+        <li><strong>Step 3 (Fund Release):</strong> Funds are released to the seller's connected payout account only after tracking confirms delivery and the buyer confirms receipt (or after the standard 3-day inspection window expires without a dispute).</li>
+      </ul>
+
+      <h2>2. Service Fees</h2>
+      <p>Posting a buying wish or listing an item on Zelyze is free. A transparent platform service fee (typically <strong>7%</strong>) is deducted only upon successful completion of a transaction.</p>
+
+      <h2>3. Currency &amp; Taxes</h2>
+      <p>All platform prices are displayed in <strong>USD ($)</strong>. Buyers are responsible for any applicable local import duties, VAT, or customs taxes levied by their destination country unless explicitly stated otherwise.</p>
+
+      <h2>4. Disputes &amp; Refunds</h2>
+      <p>If an item is not shipped, lost in transit, or arrives materially different from its AI-verified description and photos, the buyer may open a dispute within 72 hours of delivery to freeze payout and request a full or partial refund.</p>
     </div>
   </main>
+  <script src="legal-config.js"></script>
 </body>
 </html>

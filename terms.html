@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Terms of Use — ZELYZE</title>
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
   <script>
     if (localStorage.getItem('zelyze_theme') === 'light') document.documentElement.setAttribute('data-theme', 'light');
   </script>
@@ -12,7 +12,7 @@
 <body>
   <header class="header">
     <div class="header__inner">
-      <a href="index.html" class="logo"><img src="assets/logo.jpg" alt="ZELYZE" class="logo__img" /></a>
+      <a href="index.html" class="logo"><img src="./assets/logo.jpg" alt="ZELYZE" class="logo__img" /></a>
       <div class="header__status">Terms of Use</div>
       <a href="index.html" class="header-ai-btn" style="text-decoration: none;">← Feed</a>
     </div>
@@ -20,14 +20,27 @@
   <main class="page-wrapper">
     <div class="page-card">
       <h1>Terms of Use</h1>
-      <p>Welcome to ZELYZE. By accessing or using zelyze.com, you agree to comply with these Terms of Use and all applicable laws.</p>
-      <h2>1. Platform Usage</h2>
-      <p>ZELYZE provides a social-feed clothing discovery and shopping experience powered by AI tools. You agree to use the platform only for lawful purposes.</p>
-      <h2>2. Accounts & Content</h2>
-      <p>Users who publish items are responsible for the accuracy of photos, descriptions, sizing, and pricing. ZELYZE reserves the right to remove content that violates community standards.</p>
-      <h2>3. Intellectual Property</h2>
-      <p>All ZELYZE branding, interface design, and AI workflows remain the property of ZELYZE.</p>
+      <p><strong>Effective Date:</strong> {{EFFECTIVE_DATE}}</p>
+      <p>Welcome to <strong>Zelyze</strong> (<code>zelyze.com</code>), operated by <strong>{{COMPANY_NAME}}</strong> ("Company", "we", "us"). By accessing or using our website, AI agents, or marketplace services, you agree to be bound by these Terms of Use.</p>
+
+      <h2>1. Platform Role (Neutral Venue)</h2>
+      <p>Zelyze is an online peer-to-peer marketplace venue that uses Artificial Intelligence to help buyers and sellers discover each other, communicate, and arrange transactions. Zelyze is not the owner, manufacturer, or direct seller of the items listed by users.</p>
+
+      <h2>2. User Eligibility &amp; Accounts</h2>
+      <p>You must be at least 18 years old and legally capable of entering into binding contracts to use Zelyze. Users agree to provide accurate information and complete identity verification (KYC) when required for payouts.</p>
+
+      <h2>3. Prohibited Items</h2>
+      <p>Users are strictly prohibited from listing, buying, or shipping illegal goods, weapons, ammunition, narcotics, counterfeit replicas, stolen property, hazardous materials, or items restricted by international export/import sanctions.</p>
+
+      <h2>4. AI-Generated Content &amp; Negotiations</h2>
+      <p>Our AI agents assist in item recognition, translation, and price negotiation. Users are responsible for reviewing and confirming all final transaction terms (price, item condition, shipping destination) before approving payment.</p>
+
+      <h2>5. Governing Law</h2>
+      <p>These Terms shall be governed by and construed in accordance with the laws of the State of <strong>{{COMPANY_STATE}}</strong>, United States, without regard to its conflict of law provisions.</p>
+
+      <p><strong>Contact:</strong> For legal inquiries, contact <code>{{SUPPORT_EMAIL}}</code>.</p>
     </div>
   </main>
+  <script src="legal-config.js"></script>
 </body>
 </html>
