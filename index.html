@@ -7,14 +7,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <header class="header">
     <div class="header__inner">
-      <a href="#" class="logo">
+      <button class="logo" id="openLogoMenuBtn" aria-label="Open menu">
         <img src="assets/logo.jpg" alt="ZELYZE" class="logo__img" />
-      </a>
+      </button>
       <div class="header__status" id="feedStatus">Feed • All items</div>
       <div class="header__actions">
         <button class="header-ai-btn" id="headerAiBtn" aria-label="AI Agent">✦ AI</button>
@@ -118,6 +118,25 @@
     </div>
   </aside>
 
-  <script src="app.js?v=3"></script>
+  <!-- Logo Menu Drawer -->
+  <aside class="drawer" id="logoMenuDrawer" aria-hidden="true">
+    <div class="drawer__backdrop" id="closeLogoMenuBackdrop"></div>
+    <div class="drawer__panel drawer__panel--left">
+      <div class="drawer__header">
+        <h3>ZELYZE Menu</h3>
+        <button class="modal__close" id="closeLogoMenuBtn" aria-label="Close">×</button>
+      </div>
+      <nav class="menu-list">
+        <a href="terms.html" class="menu-link">Terms of Use</a>
+        <a href="about.html" class="menu-link">About Platform</a>
+        <a href="settings.html" class="menu-link">Interface Settings</a>
+        <a href="payment.html" class="menu-link">Online Payment</a>
+        <a href="delivery.html" class="menu-link">Delivery</a>
+        <a href="liability.html" class="menu-link">Liability &amp; Disclaimer</a>
+      </nav>
+    </div>
+  </aside>
+
+  <script src="app.js?v=4"></script>
 </body>
 </html>

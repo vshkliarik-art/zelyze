@@ -1,3 +1,9 @@
+// Apply saved theme
+const savedTheme = localStorage.getItem('zelyze_theme') || 'dark';
+if (savedTheme === 'light') {
+  document.documentElement.setAttribute('data-theme', 'light');
+}
+
 const INITIAL_POSTS = [
   {
     id: 'post-1',
@@ -459,6 +465,11 @@ document.getElementById('profileBtn').addEventListener('click', () => {
 });
 document.getElementById('closeAiBtn').addEventListener('click', () => aiDrawer.classList.remove('open'));
 document.getElementById('closeAiBackdrop').addEventListener('click', () => aiDrawer.classList.remove('open'));
+
+const logoMenuDrawer = document.getElementById('logoMenuDrawer');
+document.getElementById('openLogoMenuBtn').addEventListener('click', () => logoMenuDrawer.classList.add('open'));
+document.getElementById('closeLogoMenuBtn').addEventListener('click', () => logoMenuDrawer.classList.remove('open'));
+document.getElementById('closeLogoMenuBackdrop').addEventListener('click', () => logoMenuDrawer.classList.remove('open'));
 
 document.getElementById('checkoutBtn').addEventListener('click', () => {
   if (cart.length === 0) return;

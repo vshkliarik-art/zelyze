@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interface Settings — ZELYZE</title>
+  <link rel="stylesheet" href="styles.css?v=4" />
+  <script>
+    if (localStorage.getItem('zelyze_theme') === 'light') {
+      document.documentElement.setAttribute('data-theme', 'light');
+    }
+  </script>
+</head>
+<body>
+  <header class="header">
+    <div class="header__inner">
+      <a href="index.html" class="logo"><img src="assets/logo.jpg" alt="ZELYZE" class="logo__img" /></a>
+      <div class="header__status">Interface Settings</div>
+      <a href="index.html" class="header-ai-btn" style="text-decoration: none;">← Feed</a>
+    </div>
+  </header>
+
+  <main class="page-wrapper">
+    <div class="page-card">
+      <h1>Interface Settings</h1>
+
+      <div class="setting-row">
+        <div>
+          <strong>Theme</strong>
+          <p>Switch between Dark and Light appearance.</p>
+        </div>
+        <select id="themeSelect">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong>Language</strong>
+          <p>Preferred interface language.</p>
+        </div>
+        <select id="langSelect">
+          <option value="en">English</option>
+          <option value="ru">Русский</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong>Currency</strong>
+          <p>Display prices in your preferred currency.</p>
+        </div>
+        <select id="currencySelect">
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="GBP">GBP (£)</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong>Tap Photo to Open Card</strong>
+          <p>Single tap on a post photo toggles the product card.</p>
+        </div>
+        <select id="tapSelect">
+          <option value="on">Enabled</option>
+          <option value="off">Disabled</option>
+        </select>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const themeSelect = document.getElementById('themeSelect');
+    const langSelect = document.getElementById('langSelect');
+    const currencySelect = document.getElementById('currencySelect');
+    const tapSelect = document.getElementById('tapSelect');
+
+    themeSelect.value = localStorage.getItem('zelyze_theme') || 'dark';
+    langSelect.value = localStorage.getItem('zelyze_lang') || 'en';
+    currencySelect.value = localStorage.getItem('zelyze_currency') || 'USD';
+    tapSelect.value = localStorage.getItem('zelyze_tap') || 'on';
+
+    themeSelect.addEventListener('change', () => {
+      localStorage.setItem('zelyze_theme', themeSelect.value);
+      if (themeSelect.value === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+    });
+
+    langSelect.addEventListener('change', () => localStorage.setItem('zelyze_lang', langSelect.value));
+    currencySelect.addEventListener('change', () => localStorage.setItem('zelyze_currency', currencySelect.value));
+    tapSelect.addEventListener('change', () => localStorage.setItem('zelyze_tap', tapSelect.value));
+  </script>
+</body>
+</html>
