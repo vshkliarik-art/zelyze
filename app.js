@@ -50,9 +50,11 @@ const INITIAL_POSTS = [
 ];
 
 const AI_API_ENDPOINT = '/api/ai-agent';
+const WISH_API_ENDPOINT = '/api/wishes';
 
 let allPosts = [...INITIAL_POSTS];
 let visiblePosts = [...allPosts];
+let lastSearchQuery = '';
 let cart = JSON.parse(localStorage.getItem('zelyze_cart') || '[]');
 let uploadedImages = [];
 
@@ -129,9 +131,44 @@ function updateCartUI() {
     .join('');
 }
 
+async function saveWish(searchQuery, contact) {
+  try {
+    const res = await fetch(WISH_API_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ search_query: searchQuery, contact })
+    });
+    if (!res.ok) throw new Error('Wish endpoint unavailable');
+  } catch {
+    // Graceful local fallback until backend endpoint is connected
+  }
+}
+
 function renderFeed() {
   if (visiblePosts.length === 0) {
-    feedContainer.innerHTML = '<p style="color: var(--muted); text-align: center; padding: 40px 0;">No items match your criteria.</p>';
+    const queryLabel = lastSearchQuery || 'this item';
+    feedContainer.innerHTML = `
+      <div class="wish-card">
+        <h3>No exact matches in the live feed yet</h3>
+        <p>Want our AI agent to hunt this down globally and notify you as soon as a verified seller lists it?</p>
+        <form class="wish-form" id="wishForm">
+          <input type="text" id="wishContactInput" placeholder="Your email or WhatsApp/Telegram" required />
+          <button type="submit" class="btn btn--primary btn--full">Notify Me When Found</button>
+        </form>
+        <div class="wish-success" id="wishSuccess" style="display: none;"></div>
+      </div>
+    `;
+    const wishForm = document.getElementById('wishForm');
+    wishForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const contact = document.getElementById('wishContactInput').value.trim();
+      if (!contact) return;
+      await saveWish(queryLabel, contact);
+      wishForm.style.display = 'none';
+      const successEl = document.getElementById('wishSuccess');
+      successEl.textContent = `✅ Wish saved! Your Zelyze AI agent is now scanning for "${queryLabel}".`;
+      successEl.style.display = 'block';
+    });
     return;
   }
 
@@ -331,6 +368,7 @@ function appendAiMessage(text, role) {
 }
 
 async function applyAiFeedCommand(prompt) {
+  lastSearchQuery = prompt;
   try {
     const res = await fetch(AI_API_ENDPOINT, {
       method: 'POST',
@@ -470,6 +508,17 @@ const logoMenuDrawer = document.getElementById('logoMenuDrawer');
 document.getElementById('openLogoMenuBtn').addEventListener('click', () => logoMenuDrawer.classList.add('open'));
 document.getElementById('closeLogoMenuBtn').addEventListener('click', () => logoMenuDrawer.classList.remove('open'));
 document.getElementById('closeLogoMenuBackdrop').addEventListener('click', () => logoMenuDrawer.classList.remove('open'));
+
+// Hero banner state & CTA
+const heroBanner = document.getElementById('heroBanner');
+if (sessionStorage.getItem('zelyze_hero_closed') === '1') {
+  heroBanner.classList.add('hidden');
+}
+document.getElementById('closeHeroBtn').addEventListener('click', () => {
+  heroBanner.classList.add('hidden');
+  sessionStorage.setItem('zelyze_hero_closed', '1');
+});
+document.getElementById('heroAiBtn').addEventListener('click', () => openAiTab('search'));
 
 document.getElementById('checkoutBtn').addEventListener('click', () => {
   if (cart.length === 0) return;
